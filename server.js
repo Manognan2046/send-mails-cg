@@ -27,8 +27,32 @@ const __dirname = path.dirname(__filename);
 
 app.use(express.static(path.join(__dirname, "dist")));
 
+// Validate required environment variables
+const requiredEnvVars = [
+  'GOOGLE_SHEET_ID',
+  'GOOGLE_SERVICE_ACCOUNT_JSON',
+  'SENDER',
+  'GOOGLE_APP_PASSWORD'
+];
+
+const missingEnvVars = requiredEnvVars.filter(varName => !process.env[varName]);
+
+if (missingEnvVars.length > 0) {
+  console.error('❌ Missing required environment variables:');
+  missingEnvVars.forEach(varName => console.error(`   - ${varName}`));
+  console.error('\nPlease set these environment variables in Railway dashboard.');
+  process.exit(1);
+}
+
 const SHEET_ID = process.env.GOOGLE_SHEET_ID;
-const creds = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
+let creds;
+try {
+  creds = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
+} catch (error) {
+  console.error('❌ Failed to parse GOOGLE_SERVICE_ACCOUNT_JSON');
+  console.error('Make sure it is valid JSON without line breaks');
+  process.exit(1);
+}
 
 const auth = new JWT({
   email: creds.client_email,
