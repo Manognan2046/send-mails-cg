@@ -25,7 +25,11 @@ app.use(cors(corsOptions));
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-app.use(express.static(path.join(__dirname, "dist")));
+// Only serve static files if dist folder exists (for local development)
+const distPath = path.join(__dirname, "dist");
+if (fs.existsSync(distPath)) {
+  app.use(express.static(distPath));
+}
 
 // Validate required environment variables
 const requiredEnvVars = [
@@ -213,12 +217,21 @@ app.post("/api/sendmails", async (req, res) => {
   }
 });
 
-// Serve React app for all other routes
+// Serve React app for all other routes (only if dist exists)
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "dist", "index.html"));
+  const indexPath = path.join(__dirname, "dist", "index.html");
+  if (fs.existsSync(indexPath)) {
+    res.sendFile(indexPath);
+  } else {
+    res.status(404).json({
+      error: "Not found",
+      message:
+        "API endpoints available: /api/health, /api/getmails, /api/verify, /api/sendmails",
+    });
+  }
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, '0.0.0.0', () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Server listening on http://0.0.0.0:${PORT}`);
 });
