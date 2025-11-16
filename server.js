@@ -13,7 +13,14 @@ dotenv.config({ quiet: true });
 
 const app = express();
 app.use(express.json());
-app.use(cors());
+
+// CORS configuration for separate frontend/backend deployment
+const corsOptions = {
+  origin: process.env.FRONTEND_URL || "*",
+  credentials: true,
+  optionsSuccessStatus: 200,
+};
+app.use(cors(corsOptions));
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
