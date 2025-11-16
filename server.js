@@ -29,18 +29,22 @@ app.use(express.static(path.join(__dirname, "dist")));
 
 // Validate required environment variables
 const requiredEnvVars = [
-  'GOOGLE_SHEET_ID',
-  'GOOGLE_SERVICE_ACCOUNT_JSON',
-  'SENDER',
-  'GOOGLE_APP_PASSWORD'
+  "GOOGLE_SHEET_ID",
+  "GOOGLE_SERVICE_ACCOUNT_JSON",
+  "SENDER",
+  "GOOGLE_APP_PASSWORD",
 ];
 
-const missingEnvVars = requiredEnvVars.filter(varName => !process.env[varName]);
+const missingEnvVars = requiredEnvVars.filter(
+  (varName) => !process.env[varName]
+);
 
 if (missingEnvVars.length > 0) {
-  console.error('❌ Missing required environment variables:');
-  missingEnvVars.forEach(varName => console.error(`   - ${varName}`));
-  console.error('\nPlease set these environment variables in Railway dashboard.');
+  console.error("❌ Missing required environment variables:");
+  missingEnvVars.forEach((varName) => console.error(`   - ${varName}`));
+  console.error(
+    "\nPlease set these environment variables in Railway dashboard."
+  );
   process.exit(1);
 }
 
@@ -49,8 +53,8 @@ let creds;
 try {
   creds = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
 } catch (error) {
-  console.error('❌ Failed to parse GOOGLE_SERVICE_ACCOUNT_JSON');
-  console.error('Make sure it is valid JSON without line breaks');
+  console.error("❌ Failed to parse GOOGLE_SERVICE_ACCOUNT_JSON");
+  console.error("Make sure it is valid JSON without line breaks");
   process.exit(1);
 }
 
@@ -215,6 +219,6 @@ app.get("*", (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server listening on http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server listening on http://0.0.0.0:${PORT}`);
 });
