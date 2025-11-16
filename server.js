@@ -1,0 +1,189 @@
+import express from "express";
+import path from "path";
+import { fileURLToPath } from "url";
+import dotenv from "dotenv";
+import nodemailer from "nodemailer";
+import { GoogleSpreadsheet } from "google-spreadsheet";
+import { JWT } from "google-auth-library";
+import fs from "fs";
+import EmlParser from "eml-parser";
+import cors from "cors";
+
+dotenv.config({ quiet: true });
+
+const app = express();
+app.use(express.json());
+app.use(cors());
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+app.use(express.static(path.join(__dirname, "dist")));
+
+const SHEET_ID = process.env.GOOGLE_SHEET_ID;
+const creds = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
+
+const auth = new JWT({
+  email: creds.client_email,
+  key: creds.private_key,
+  scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+});
+
+const doc = new GoogleSpreadsheet(SHEET_ID, auth);
+
+app.get("/api/health", (req, res) => {
+  res.json({ status: "OK" });
+});
+
+app.get("/api/getmails", async (req, res) => {
+  try {
+    await doc.loadInfo();
+
+    const sheet = doc.sheetsByIndex[0];
+    const rows = await sheet.getRows();
+
+    const unsent = [];
+    const sent = [];
+
+    rows.forEach((row, index) => {
+      const email = row.get("Email")?.trim();
+      if (!email) return;
+
+      const mailSent = row.get("Mail sent");
+      const payment = row.get("Payment Status");
+
+      if (mailSent === "yes") {
+        sent.push({
+          row: index + 2,
+          email,
+        });
+        return;
+      }
+
+      // Unsent emails
+      unsent.push({
+        row: index + 2,
+        email,
+        payment, // needed for frontend split
+      });
+    });
+
+    res.json({ unsent, sent });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
+app.post("/api/verify", async (req, res) => {
+  try {
+    const { row } = req.body;
+
+    await doc.loadInfo();
+    const sheet = doc.sheetsByIndex[0];
+    const rows = await sheet.getRows();
+
+    const targetRow = rows[row - 2];
+    if (!targetRow) {
+      return res.json({ message: "Row not found" });
+    }
+
+    targetRow.set("Payment Status", "verified");
+    await targetRow.save();
+
+    res.json({ message: `Payment verified for row ${row}` });
+  } catch (err) {
+    console.error(err);
+    res.json({ message: "Error verifying payment" });
+  }
+});
+
+app.post("/api/sendmails", async (req, res) => {
+  try {
+    await doc.loadInfo();
+    const sheet = doc.sheetsByIndex[0];
+    const rows = await sheet.getRows();
+
+    // Prepare lists
+    const results = [];
+
+    rows.forEach((row, index) => {
+      const email = row.get("Email")?.trim();
+      if (!email) return;
+
+      const payment = row.get("Payment Status");
+      const sent = row.get("Mail sent");
+
+      // Only send to VERIFIED + NOT SENT
+      if (payment === "verified" && sent !== "yes") {
+        results.push({
+          email,
+          rowIndex: index, // index in rows[]
+        });
+      }
+    });
+
+    if (results.length === 0) {
+      return res.json({ message: "No pending mails to send." });
+    }
+
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: process.env.SENDER,
+        pass: process.env.GOOGLE_APP_PASSWORD,
+      },
+    });
+
+    const eml = fs.readFileSync("mail.eml");
+    const parsed = await new EmlParser(eml).parseEml();
+
+    const sentMails = [];
+    const failedMails = [];
+
+    for (const r of results) {
+      try {
+        await transporter.sendMail({
+          from: parsed.from.text,
+          to: r.email,
+          subject: parsed.subject,
+          html: parsed.html || parsed.text,
+          attachments: parsed.attachments,
+        });
+
+        console.log("Sent:", r.email);
+
+        rows[r.rowIndex].set("Mail sent", "yes");
+        await rows[r.rowIndex].save();
+
+        sentMails.push(r.email);
+      } catch (err) {
+        console.error("Fail:", r.email, err.message);
+
+        rows[r.rowIndex].set("Mail sent", "failed");
+        await rows[r.rowIndex].save();
+
+        failedMails.push(r.email);
+      }
+    }
+
+    res.json({
+      message: "Mail processing completed.",
+      sent: sentMails,
+      failed: failedMails,
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Error sending mails" });
+  }
+});
+
+// Serve React app for all other routes
+app.get("*", (req, res) => {
+  res.sendFile(path.join(__dirname, "dist", "index.html"));
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server listening on http://localhost:${PORT}`);
+});

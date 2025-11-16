@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { EmailCard } from "@/components/EmailCard";
 import { EmailSection } from "@/components/EmailSection";
 import { useToast } from "@/hooks/use-toast";
+import { api, EmailData } from "@/lib/api";
 import {
   CheckCircle2,
   Clock,
@@ -10,13 +11,8 @@ import {
   Mail,
   Send,
   Loader2,
+  RefreshCw,
 } from "lucide-react";
-
-interface EmailData {
-  email: string;
-  row: number;
-  payment: string;
-}
 
 const Index = () => {
   const [verifiedEmails, setVerifiedEmails] = useState<EmailData[]>([]);
@@ -24,77 +20,100 @@ const Index = () => {
   const [invalidEmails, setInvalidEmails] = useState<EmailData[]>([]);
   const [sentEmails, setSentEmails] = useState<EmailData[]>([]);
   const [isSending, setIsSending] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  // Mock data for demonstration
   useEffect(() => {
     loadEmails();
   }, []);
 
-  const loadEmails = () => {
-    // Simulated data - replace with actual API call
-    const mockData = {
-      unsent: [
-        { email: "john@example.com", row: 1, payment: "verified" },
-        { email: "jane@example.com", row: 2, payment: "verified" },
-        { email: "bob@example.com", row: 3, payment: "pending" },
-        { email: "alice@example.com", row: 4, payment: "pending" },
-        { email: "invalid-email", row: 5, payment: "pending" },
-        { email: "wrong@", row: 6, payment: "pending" },
-      ],
-      sent: [
-        { email: "previous@example.com", row: 10, payment: "verified" },
-      ],
-    };
+  const loadEmails = async () => {
+    setIsLoading(true);
+    try {
+      const data = await api.getEmails();
 
-    const verified: EmailData[] = [];
-    const pending: EmailData[] = [];
-    const invalid: EmailData[] = [];
+      const verified: EmailData[] = [];
+      const pending: EmailData[] = [];
+      const invalid: EmailData[] = [];
 
-    mockData.unsent.forEach((item) => {
-      const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.email);
-      
-      if (!isValid) {
-        invalid.push(item);
-      } else if (item.payment === "verified") {
-        verified.push(item);
-      } else {
-        pending.push(item);
-      }
-    });
+      data.unsent.forEach((item) => {
+        const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.email);
 
-    setVerifiedEmails(verified);
-    setPendingEmails(pending);
-    setInvalidEmails(invalid);
-    setSentEmails(mockData.sent);
+        if (!isValid) {
+          invalid.push(item);
+        } else if (item.payment === "verified") {
+          verified.push(item);
+        } else {
+          pending.push(item);
+        }
+      });
+
+      setVerifiedEmails(verified);
+      setPendingEmails(pending);
+      setInvalidEmails(invalid);
+      setSentEmails(data.sent);
+    } catch (error) {
+      toast({
+        title: "Error loading emails",
+        description: "Failed to fetch emails from the server.",
+        variant: "destructive",
+      });
+      console.error("Error loading emails:", error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleSendVerificationEmails = async () => {
     setIsSending(true);
-    
-    // Simulate sending emails
-    setTimeout(() => {
-      setSentEmails([...sentEmails, ...verifiedEmails]);
-      setVerifiedEmails([]);
-      setIsSending(false);
-      
+    try {
+      const result = await api.sendEmails();
+
       toast({
-        title: "Emails sent successfully!",
-        description: `${verifiedEmails.length} verification emails have been sent.`,
+        title: "Emails sent!",
+        description: `Successfully sent ${result.sent.length} emails. ${
+          result.failed.length > 0 ? `Failed: ${result.failed.length}` : ""
+        }`,
       });
-    }, 2000);
+
+      // Reload emails to get updated status
+      await loadEmails();
+    } catch (error) {
+      toast({
+        title: "Error sending emails",
+        description: "Failed to send emails. Please try again.",
+        variant: "destructive",
+      });
+      console.error("Error sending emails:", error);
+    } finally {
+      setIsSending(false);
+    }
   };
 
-  const handleVerifyPayment = (row: number) => {
-    const email = pendingEmails.find((e) => e.row === row);
-    if (email) {
-      setPendingEmails(pendingEmails.filter((e) => e.row !== row));
-      setVerifiedEmails([...verifiedEmails, { ...email, payment: "verified" }]);
-      
+  const handleVerifyPayment = async (row: number) => {
+    try {
+      await api.verifyPayment(row);
+
+      const email = pendingEmails.find((e) => e.row === row);
+      if (email) {
+        setPendingEmails(pendingEmails.filter((e) => e.row !== row));
+        setVerifiedEmails([
+          ...verifiedEmails,
+          { ...email, payment: "verified" },
+        ]);
+
+        toast({
+          title: "Payment verified",
+          description: `Payment for ${email.email} has been verified.`,
+        });
+      }
+    } catch (error) {
       toast({
-        title: "Payment verified",
-        description: `Payment for ${email.email} has been verified.`,
+        title: "Error verifying payment",
+        description: "Failed to verify payment. Please try again.",
+        variant: "destructive",
       });
+      console.error("Error verifying payment:", error);
     }
   };
 
@@ -117,6 +136,24 @@ const Index = () => {
                 </p>
               </div>
             </div>
+            <Button
+              onClick={loadEmails}
+              disabled={isLoading}
+              variant="outline"
+              size="sm"
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Loading...
+                </>
+              ) : (
+                <>
+                  <RefreshCw className="mr-2 h-4 w-4" />
+                  Refresh
+                </>
+              )}
+            </Button>
           </div>
         </div>
       </header>

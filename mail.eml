@@ -1,0 +1,848 @@
+Delivered-To: chinthamadukamanognan@gmail.com
+Received: by 2002:a05:6638:1c87:b0:5b7:cb18:a55a with SMTP id dp7csp1714022jab;
+        Sat, 15 Nov 2025 22:34:25 -0800 (PST)
+X-Received: by 2002:a05:6000:4182:b0:3e7:6424:1b47 with SMTP id ffacd0b85a97d-42b58d67e84mr6742289f8f.6.1763274865656;
+        Sat, 15 Nov 2025 22:34:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1763274865; cv=none;
+        d=google.com; s=arc-20240605;
+        b=kEdd06zDlc/r9pH4oqOcA2YlmUEtkfrS3Mez7Hp6Fd1TT5Mrj0THWwQQnVCDzHEcum
+         z4NJWYrwlU1zCgvhBgBryvoHtfRcRpFvhEpoRFFDv2y4hdTeA25nlITOBZq+aBUXODxD
+         teeMo1svSVlA2J5X7gOza1h8gG5QoRxNrpHJiLGiqspK/YbPJG/W/XYrD0t+Fh3lEesf
+         nfnktEhNiLF+7Ih0Q+4ikXVJVpCED1OSzSVcjq0gbzlSk2yOgbgfv5Pwh4tpXzkeiIkq
+         486porXJTsoUwPt9IzFqaZXC0djkjQO2ugAIn7OzI0zUQ99QMjTPzzx+/ZmO9sbUJDzy
+         SySA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=QZAdbVD1FDbs5nmRPiYl3b3t4zylNOftdXlD8rAdqxs=;
+        fh=jhzaeAmI7ohfGhzCcGP6g4/f5mu9nmgiPTunikMEexw=;
+        b=PtEomvHEhTOiLdffqnqZPIk2S9m5N0JOZpi42gSFCX+CjXDkCE9vtuoiHYjdRoLsp4
+         aszSbM2VP0J+SmRF7ikldBufVkjHFboS8tF+9JxHOcpI89Gq7AHNLWASDk2xgYXiLj80
+         rU72Wojy2oBmaLZgDM0Nad6OPkoaldQIYwpUZO/aGWGo2enl6dAYiBVjs4q6gUdST04c
+         TEX0gWJ3S3MFadgnUEDRPoHNTXHFjQJ9g2G3+/QKTAQpCLgAwMRSyxToEMFgbBKetaSv
+         085pw4YEcCLSm3Q17n5VRZMsxG3GWmurLlWY7InqOEy4+NfTQhLXN8L3BkP/Wg6PGrKw
+         GUcw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20230601 header.b=X3ChMxG1;
+       spf=pass (google.com: domain of varshas6235@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=varshas6235@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <varshas6235@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id ffacd0b85a97d-42c93fd11dasor461847f8f.7.2025.11.15.22.34.25
+        for <chinthamadukamanognan@gmail.com>
+        (Google Transport Security);
+        Sat, 15 Nov 2025 22:34:25 -0800 (PST)
+Received-SPF: pass (google.com: domain of varshas6235@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20230601 header.b=X3ChMxG1;
+       spf=pass (google.com: domain of varshas6235@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=varshas6235@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=pass header.i=@gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20230601; t=1763274865; x=1763879665; dara=google.com;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=QZAdbVD1FDbs5nmRPiYl3b3t4zylNOftdXlD8rAdqxs=;
+        b=X3ChMxG1KSxX5w+1nmySVUHPnCQqxMF1PRQLHzDHpUfa9LYcqcQj70WyrMQsBFdGk6
+         k4OwUfU6HbATKPHkbePBI0p1WkcBzzO95W03qTNwXafzED2+i2+gkyuNm7fcGVBz0v54
+         DMopp6LRUqMo2fRsqSkErBh8D8jj1nvvK49QHpviqo8plqSs8VaDP39TapfLjqKBgzIB
+         zHqxlxFiDeduH1mUWXXLhtWTjlh8XcIHJP2r4HJN/CteetvzCha+j7/Oo133dCpjOeEg
+         3eDnxR2KgK1VqqfiD9j1Mdkdb+c5n+uLMupUbbOwdaSGZWFbR2UJks7jwuL5SfJ7NbNc
+         pQsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1763274865; x=1763879665;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=QZAdbVD1FDbs5nmRPiYl3b3t4zylNOftdXlD8rAdqxs=;
+        b=Ohf+mNjRtEYdoxpGx//tuafriA1EoiSeZT1lC+o2zuWkSi/K4ajSKmlKwAm+Exz9lg
+         fdEm0lbzvleO5+zzKmFodvRdrNt/zz0IBJRKV4fbqSy5opZM+a/tRcxd+pzUhtEUxIim
+         LLtc0qIIdqtEIeiIuA9QR7vnc7ijdeJiHLnHrCnN8Z00kehxFX7ppMGFgJVSAdSzcq3c
+         p5MAzbulXosTbnO9TgNdB9QGmJDmRNyJior3bOmBP7LuFROOYKsJnphQwk0s4K4w+Hn0
+         fdVf24fHcfBKphyjIpnr+/yQT6zKOEJ5BQSP2HMUev+A8dlZTvTHS5lLJStlL05rOWV7
+         +osA==
+X-Gm-Message-State: AOJu0Yyuy/LgEcdPGQiVyMPqayy4XRx22XQbjJljzT7BlIZfIIlNYl0f
+	lQQWQ7trmWRcapKI6Uzkrk8iyhmoCi0h9VZs2bwQn2akWln7omqeOC+O927O4rsUSV3k1Upp2qC
+	pSx+1wywNU/oF+XxsKTh0cwen0E9I6bpOQMsC
+X-Gm-Gg: ASbGncv9hPxSOuXJyQ1z+FeRrgXO5jCiTOSvxE4L0NG8g01b4nmO+tUkD+7EbaZEh5X
+	wYXnWlCAsNPbDMIOcX/eOXf1hbKVK2jXGPDufjLhzcCUwrC7Jm6ZArzenyvzADbQ2QCAL1Jpn/k
+	F/eib3fnnSx8a46pNjZ1Ej7bFIu6aaOcEN2Rq+LqzwRLb251q4jzai33jcVJnqhBke1RNv3PllA
+	duT/o9uqmv5BSu88CvwRfpFdiWgWSpMEBbw3X4OvF89TqFBeThX2SA6EP6dAA==
+X-Google-Smtp-Source: AGHT+IHoEZLKZODDnzPKFzYF/bWXrs3YpSWhfbVcBeGyGfBmugGMhGU2STn/g1umWLGVV7GTfzTqgMbKKuU3PvEfa7Q=
+X-Received: by 2002:a05:6000:2c0e:b0:429:b8c7:1848 with SMTP id
+ ffacd0b85a97d-42b58db7ab9mr8837343f8f.19.1763274864320; Sat, 15 Nov 2025
+ 22:34:24 -0800 (PST)
+MIME-Version: 1.0
+References: <CABYDCWZriqVucL4D8KzobC1Dkir1-4WtOsou12EgWcShaCzU=Q@mail.gmail.com>
+ <CABYDCWZEVnuycojKiEXfZRaqUPzOfEuFzb9d3+245EGcv-T0Hw@mail.gmail.com>
+In-Reply-To: <CABYDCWZEVnuycojKiEXfZRaqUPzOfEuFzb9d3+245EGcv-T0Hw@mail.gmail.com>
+From: IEEE Computer Society <varshas6235@gmail.com>
+Date: Sun, 16 Nov 2025 12:04:16 +0530
+X-Gm-Features: AWmQ_bkpRjQwblUIxY178aX5ZbCEwDyueeeNg0xs1MmZF155a4rH5tjQ1xgHOu8
+Message-ID: <CABYDCWZHBFswJX64aPSQ5eivMzy9imbP=juPM=eWMeVqmSQzrA@mail.gmail.com>
+Subject: Confirmation - Code Garage 2025
+To: chinthamadukamanognan@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000ede58d0643b06b85"
+
+--000000000000ede58d0643b06b85
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Computer Society IEEE SB OUCE 2025
+
+
+
+
+Computer Society IEEE SB OUCE 2025
+
+
+
+Thank you for Registering.
+
+------------------------------
+
+Your spot has been confirmed for the Code Garage Program 2025.
+
+We will soon have an orientation session for all the registering candidate
+explaining the further steps. Stay Tuned. Keep Learning.
+Your spot has been confirmed for the Code Garage Program 2025.
+
+We will soon have an orientation session for all the registering candidate
+explaining the further steps. Stay Tuned. Keep Learning.
+
+
+
+
+
+
+
+
+
+What to do while you wait?
+
+=E2=80=A2 Join us on WhatsApp and discord
+=E2=80=A2 Explore basics of C++, Java and Python
+=E2=80=A2 Make yourself familiar with LeetCode and Discord
+=E2=80=A2 Stay curious =F0=9F=98=8E
+
+
+
+What to do while you wait?
+
+=E2=80=A2 Join us on WhatsApp and discord
+=E2=80=A2 Explore basics of C++, Java and Python
+=E2=80=A2 Make yourself familiar with LeetCode and Discord
+=E2=80=A2 Stay curious =F0=9F=98=8E
+
+Join our WhatsApp Group
+<https://chat.whatsapp.com/IaLbboMzBYjHe1wB7AthEu?mode=3Dwwt>
+
+Join our Discord Channel <https://discord.gg/wa6K3JFT>
+Join our WhatsApp Group
+<https://chat.whatsapp.com/IaLbboMzBYjHe1wB7AthEu?mode=3Dwwt>
+
+Join our Discord Channel <https://discord.gg/wa6K3JFT>
+
+
+
+
+
+
+
+
+
+
+To contact us reply to this email or
+
+
+Contact: 6305112165 Kaushik
+
+9949062643 Varsha
+
+
+
+
+
+
+
+
+
+To contact us reply to this email or
+
+
+Contact: 6305112165 Kaushik
+
+9949062643 Varsha
+View email in browser
+
+
+View email in browser
+
+--000000000000ede58d0643b06b85
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><br><div class=3D"gmail_quote gmail_quote_container"><div =
+dir=3D"ltr" class=3D"gmail_attr"><br></div><br><div dir=3D"ltr"><br><div cl=
+ass=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr"><br></div><br><br=
+><div dir=3D"ltr"><u></u><div style=3D"width:100%;background-color:#f0f1f5;=
+margin:0;padding:0"><table width=3D"100%" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" bgcolor=3D"#f0f1f5" style=3D"background-color:#f0f1f5"><tbo=
+dy><tr><td style=3D"background-color:#f0f1f5"><table align=3D"center" width=
+=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" style=3D"max-width:600px;margin:0 auto;background-color:#ffde59"><tbo=
+dy><tr><td style=3D"padding:0px 0px 0px 0px"><table border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" align=3D"center" style=3D"display:table;border-sp=
+acing:0px;border-collapse:separate;width:100%;max-width:100%;table-layout:f=
+ixed;margin:0 auto;background-color:#000000"><tbody><tr><td style=3D"text-a=
+lign:center;padding:0px 20px"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"border-spacing:0px;border-collapse:separate;width:100%;=
+max-width:560px;table-layout:fixed;margin:0 auto"><tbody><tr><td width=3D"1=
+00.00%" style=3D"width:100.00%;box-sizing:border-box;vertical-align:top;bac=
+kground-color:#000000;border-top-left-radius:0;border-top-right-radius:0;bo=
+rder-bottom-left-radius:0;border-bottom-right-radius:0"><table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px;border-col=
+lapse:separate;width:100%;table-layout:fixed"><tbody><tr><td><table align=
+=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ role=3D"presentation" style=3D"color:#000;font-style:normal;font-weight:no=
+rmal;font-size:16px;line-height:1.4;letter-spacing:0;text-align:left;direct=
+ion:ltr;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;whi=
+te-space:normal;word-wrap:break-word;word-break:break-word"><tbody><tr><td =
+dir=3D"ltr" style=3D"color:#ffffff;font-size:16px;letter-spacing:-0.02em;wh=
+ite-space:pre-wrap;line-height:1.14;text-align:center"><br><br>Computer Soc=
+iety IEEE SB OUCE 2025<br></td></tr><tr><td style=3D"font-size:0;height:16p=
+x" height=3D"16">=C2=A0</td></tr><tr><td dir=3D"ltr" style=3D"color:#ffffff=
+;font-size:16px;font-weight:700;letter-spacing:-0.02em;white-space:pre-wrap=
+;line-height:1.14;text-align:center"><br></td></tr></tbody></table></td></t=
+r></tbody></table></td></tr></tbody></table></td></tr></tbody></table><tabl=
+e border=3D"0" cellpadding=3D"0" cellspacing=3D"0" align=3D"center" style=
+=3D"display:none;border-spacing:0px;border-collapse:separate;width:100%;max=
+-width:100%;table-layout:fixed;margin:0 auto;background-color:#000000"><tbo=
+dy><tr><td style=3D"text-align:center;padding:0px 20px"><table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px;border-col=
+lapse:separate;width:100%;max-width:450px;table-layout:fixed;margin:0 auto"=
+><tbody><tr><td width=3D"100.00%" style=3D"width:100.00%;box-sizing:border-=
+box;vertical-align:top;background-color:#000000;border-top-left-radius:0;bo=
+rder-top-right-radius:0;border-bottom-left-radius:0;border-bottom-right-rad=
+ius:0"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"bor=
+der-spacing:0px;border-collapse:separate;width:100%;table-layout:fixed"><tb=
+ody><tr><td><table align=3D"center" width=3D"100%" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"color:#000;font-sty=
+le:normal;font-weight:normal;font-size:16px;line-height:1.4;letter-spacing:=
+0;text-align:left;direction:ltr;border-collapse:collapse;font-family:Arial,=
+Helvetica,sans-serif;white-space:normal;word-wrap:break-word;word-break:bre=
+ak-word"><tbody><tr><td dir=3D"ltr" style=3D"color:#ffffff;font-size:16px;l=
+etter-spacing:-0.02em;white-space:pre-wrap;line-height:1.14;text-align:cent=
+er"><br><br>Computer Society IEEE SB OUCE 2025<br></td></tr><tr><td style=
+=3D"font-size:0;height:16px" height=3D"16">=C2=A0</td></tr><tr><td dir=3D"l=
+tr" style=3D"color:#ffffff;font-size:16px;font-weight:700;letter-spacing:-0=
+.02em;white-space:pre-wrap;line-height:1.14;text-align:center"><br></td></t=
+r></tbody></table></td></tr></tbody></table></td></tr></tbody></table></td>=
+</tr></tbody></table><table align=3D"center" width=3D"100%" border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" role=3D"presentation"><tbody><tr><td styl=
+e=3D"padding:10px 0 10px 0"><table align=3D"center" width=3D"100%" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"c=
+olor:#000;font-style:normal;font-weight:normal;font-size:16px;line-height:1=
+.4;letter-spacing:0;text-align:left;direction:ltr;border-collapse:collapse;=
+font-family:Arial,Helvetica,sans-serif;white-space:normal;word-wrap:break-w=
+ord;word-break:break-word"><tbody><tr><td dir=3D"ltr" style=3D"font-size:16=
+px;font-family:Georgia,serif;text-align:center;padding:0px 20px"><span styl=
+e=3D"font-size:32px;white-space:pre-wrap"><br>Thank you for Registering.</s=
+pan><span style=3D"font-size:25.3331px;font-weight:700;white-space:pre-wrap=
+"><br></span></td></tr><tr><td style=3D"font-size:0;height:16px" height=3D"=
+16">=C2=A0</td></tr><tr><td style=3D"padding:0px 20px"><table cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%"><tbody><tr><td a=
+lign=3D"center"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" sty=
+le=3D"width:100%;max-width:419px"><tbody><tr><td style=3D"width:100%;paddin=
+g:20 0"><hr style=3D"display:block;width:100%;border:none;margin:0;max-widt=
+h:419px;height:2px;background:#bfc3c8"></td></tr></tbody></table></td></tr>=
+</tbody></table></td></tr><tr><td style=3D"font-size:0;height:16px" height=
+=3D"16">=C2=A0</td></tr><tr><td style=3D"padding:0px 20px"><table border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" align=3D"center" style=3D"display:t=
+able;border-spacing:0px;border-collapse:separate;width:100%;max-width:100%;=
+table-layout:fixed;margin:0 auto"><tbody><tr><td style=3D"text-align:center=
+"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-s=
+pacing:0px;border-collapse:separate;width:100%;max-width:560px;table-layout=
+:fixed;margin:0 auto"><tbody><tr><td width=3D"100.00%" style=3D"width:100.0=
+0%;box-sizing:border-box;vertical-align:top"><table border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px;border-collapse:separ=
+ate;width:100%;table-layout:fixed"><tbody><tr><td><table align=3D"center" w=
+idth=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" style=3D"color:#000;font-style:normal;font-weight:normal;font-siz=
+e:16px;line-height:1.4;letter-spacing:0;text-align:left;direction:ltr;borde=
+r-collapse:collapse;font-family:Arial,Helvetica,sans-serif;white-space:norm=
+al;word-wrap:break-word;word-break:break-word"><tbody><tr><td dir=3D"ltr" s=
+tyle=3D"font-size:16px;white-space:pre-wrap;text-align:center">Your spot ha=
+s been confirmed for the Code Garage Program 2025.<br></td></tr><tr><td sty=
+le=3D"font-size:0;height:16px" height=3D"16">=C2=A0</td></tr><tr><td dir=3D=
+"ltr" style=3D"font-size:16px;white-space:pre-wrap;text-align:center">We wi=
+ll soon have an orientation session for all the registering candidate expla=
+ining the further steps. Stay Tuned. Keep Learning.<br></td></tr></tbody></=
+table></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody=
+></table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" align=3D"c=
+enter" style=3D"display:none;border-spacing:0px;border-collapse:separate;wi=
+dth:100%;max-width:100%;table-layout:fixed;margin:0 auto"><tbody><tr><td st=
+yle=3D"text-align:center"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"border-spacing:0px;border-collapse:separate;width:100%;max-=
+width:450px;table-layout:fixed;margin:0 auto"><tbody><tr><td width=3D"100.0=
+0%" style=3D"width:100.00%;box-sizing:border-box;vertical-align:top"><table=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-spacing:0=
+px;border-collapse:separate;width:100%;table-layout:fixed"><tbody><tr><td><=
+table align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" style=3D"color:#000;font-style:normal;fon=
+t-weight:normal;font-size:16px;line-height:1.4;letter-spacing:0;text-align:=
+left;direction:ltr;border-collapse:collapse;font-family:Arial,Helvetica,san=
+s-serif;white-space:normal;word-wrap:break-word;word-break:break-word"><tbo=
+dy><tr><td dir=3D"ltr" style=3D"font-size:16px;white-space:pre-wrap;text-al=
+ign:center">Your spot has been confirmed for the Code Garage Program 2025.<=
+br></td></tr><tr><td style=3D"font-size:0;height:16px" height=3D"16">=C2=A0=
+</td></tr><tr><td dir=3D"ltr" style=3D"font-size:16px;white-space:pre-wrap;=
+text-align:center">We will soon have an orientation session for all the reg=
+istering candidate explaining the further steps. Stay Tuned. Keep Learning.=
+<br></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody><=
+/table></td></tr></tbody></table></td></tr><tr><td style=3D"font-size:0;hei=
+ght:16px" height=3D"16">=C2=A0</td></tr><tr><td style=3D"padding:0px 20px">=
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" align=3D"center" st=
+yle=3D"display:table;border-spacing:0px;border-collapse:separate;width:100%=
+;max-width:100%;table-layout:fixed;margin:0 auto"><tbody><tr><td style=3D"t=
+ext-align:center"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" s=
+tyle=3D"border-spacing:0px;border-collapse:separate;width:100%;max-width:56=
+0px;table-layout:fixed;margin:0 auto"><tbody><tr><td width=3D"100.00%" styl=
+e=3D"width:100.00%;box-sizing:border-box;vertical-align:top"><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px;bord=
+er-collapse:separate;width:100%;table-layout:fixed"><tbody><tr><td><table a=
+lign=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"color:#000;font-style:normal;font-wei=
+ght:normal;font-size:16px;line-height:1.4;letter-spacing:0;text-align:left;=
+direction:ltr;border-collapse:collapse;font-family:Arial,Helvetica,sans-ser=
+if;white-space:normal;word-wrap:break-word;word-break:break-word"><tbody><t=
+r><td dir=3D"ltr" style=3D"font-size:13.3334px;white-space:pre-wrap;text-al=
+ign:left"><br></td></tr><tr><td style=3D"font-size:0;height:16px" height=3D=
+"16">=C2=A0</td></tr><tr><td><table cellpadding=3D"0" cellspacing=3D"0" bor=
+der=3D"0" style=3D"width:100%"><tbody><tr><td align=3D"center"><table cellp=
+adding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%;max-width:3=
+1px"><tbody><tr><td style=3D"width:100%;padding:0 0"><img src=3D"https://fh=
+f0aetl2edppzag3b7p8isktdcpcajziufbnd5s6eq.canva-cdn.email/813c4721c5070002f=
+f2d3f0058443bb7.png" width=3D"31" height=3D"32" style=3D"display:block;widt=
+h:100%;height:auto;max-width:100%"></td></tr></tbody></table></td></tr></tb=
+ody></table></td></tr></tbody></table></td></tr></tbody></table></td></tr><=
+/tbody></table></td></tr></tbody></table><table border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" align=3D"center" style=3D"display:none;border-spacing=
+:0px;border-collapse:separate;width:100%;max-width:100%;table-layout:fixed;=
+margin:0 auto"><tbody><tr><td style=3D"text-align:center"><table border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px;border-c=
+ollapse:separate;width:100%;max-width:450px;table-layout:fixed;margin:0 aut=
+o"><tbody><tr><td width=3D"100.00%" style=3D"width:100.00%;box-sizing:borde=
+r-box;vertical-align:top"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"border-spacing:0px;border-collapse:separate;width:100%;tabl=
+e-layout:fixed"><tbody><tr><td><table align=3D"center" width=3D"100%" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"=
+color:#000;font-style:normal;font-weight:normal;font-size:16px;line-height:=
+1.4;letter-spacing:0;text-align:left;direction:ltr;border-collapse:collapse=
+;font-family:Arial,Helvetica,sans-serif;white-space:normal;word-wrap:break-=
+word;word-break:break-word"><tbody><tr><td dir=3D"ltr" style=3D"font-size:1=
+3.3334px;white-space:pre-wrap;text-align:left"><br></td></tr><tr><td style=
+=3D"font-size:0;height:16px" height=3D"16">=C2=A0</td></tr><tr><td><table c=
+ellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%"><tbody=
+><tr><td align=3D"center"><table cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" style=3D"width:100%;max-width:31px"><tbody><tr><td style=3D"width:10=
+0%;padding:0 0"><img src=3D"https://fhf0aetl2edppzag3b7p8isktdcpcajziufbnd5=
+s6eq.canva-cdn.email/813c4721c5070002ff2d3f0058443bb7.png" width=3D"31" hei=
+ght=3D"32" style=3D"display:block;width:100%;height:auto;max-width:100%"></=
+td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table=
+></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></ta=
+ble></td></tr><tr><td style=3D"font-size:0;height:16px" height=3D"16">=C2=
+=A0</td></tr><tr><td><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" align=3D"center" style=3D"display:table;border-spacing:0px;border-collaps=
+e:separate;width:100%;max-width:100%;table-layout:fixed;margin:0 auto;backg=
+round-color:#000000"><tbody><tr><td style=3D"text-align:center;padding:0px =
+20px"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"bord=
+er-spacing:0px;border-collapse:separate;width:100%;max-width:560px;table-la=
+yout:fixed;margin:0 auto"><tbody><tr><td width=3D"45.90%" style=3D"width:45=
+.90%;box-sizing:border-box;vertical-align:middle;background-color:#000000">=
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-spa=
+cing:0px;border-collapse:separate;width:100%;table-layout:fixed"><tbody><tr=
+><td><table align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"color:#000;font-style:norm=
+al;font-weight:normal;font-size:16px;line-height:1.4;letter-spacing:0;text-=
+align:left;direction:ltr;border-collapse:collapse;font-family:Arial,Helveti=
+ca,sans-serif;white-space:normal;word-wrap:break-word;word-break:break-word=
+"><tbody><tr><td><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" st=
+yle=3D"width:100%"><tbody><tr><td align=3D"center"><table cellpadding=3D"0"=
+ cellspacing=3D"0" border=3D"0" style=3D"width:100%;max-width:258px"><tbody=
+><tr><td style=3D"width:100%;padding:0"><img src=3D"https://fhf0aetl2edppza=
+g3b7p8isktdcpcajziufbnd5s6eq.canva-cdn.email/6ded03417d6fe5910603d14dd3596e=
+4a.png" width=3D"258" height=3D"244" style=3D"display:block;width:100%;heig=
+ht:auto;max-width:100%"></td></tr></tbody></table></td></tr></tbody></table=
+></td></tr></tbody></table></td></tr></tbody></table></td><td width=3D"12" =
+style=3D"width:12px;box-sizing:border-box;font-size:0">=C2=A0</td><td width=
+=3D"51.96%" style=3D"width:51.96%;box-sizing:border-box;vertical-align:top;=
+background-color:#000000"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"border-spacing:0px;border-collapse:separate;width:100%;tabl=
+e-layout:fixed"><tbody><tr><td style=3D"padding:12px"><table align=3D"cente=
+r" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"color:#000;font-style:normal;font-weight:normal;font=
+-size:16px;line-height:1.4;letter-spacing:0;text-align:left;direction:ltr;b=
+order-collapse:collapse;font-family:Arial,Helvetica,sans-serif;white-space:=
+normal;word-wrap:break-word;word-break:break-word"><tbody><tr><td dir=3D"lt=
+r" style=3D"font-size:16px;white-space:pre-wrap;text-align:left"><br></td><=
+/tr><tr><td style=3D"font-size:0;height:16px" height=3D"16">=C2=A0</td></tr=
+><tr><td dir=3D"ltr" style=3D"color:#ffffff;font-size:31.9999px;font-family=
+:Georgia,serif;white-space:pre-wrap;line-height:1.2;text-align:left">What t=
+o do while you wait?<br></td></tr><tr><td style=3D"font-size:0;height:16px"=
+ height=3D"16">=C2=A0</td></tr><tr><td dir=3D"ltr" style=3D"text-align:left=
+;font-size:0"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" sty=
+le=3D"border-collapse:collapse;font-family:Arial,Helvetica,sans-serif"><tbo=
+dy><tr><td style=3D"width:24px;vertical-align:top;padding-right:8px;text-al=
+ign:right"><span style=3D"font-size:13.3334px;color:#ffffff;display:inline-=
+block">=E2=80=A2</span></td><td style=3D"font-size:13.3334px;color:#ffffff;=
+white-space:pre-wrap;vertical-align:top">Join us on WhatsApp and discord<br=
+></td></tr></tbody></table></td></tr><tr><td dir=3D"ltr" style=3D"text-alig=
+n:left;font-size:0"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"=
+0" style=3D"border-collapse:collapse;font-family:Arial,Helvetica,sans-serif=
+"><tbody><tr><td style=3D"width:24px;vertical-align:top;padding-right:8px;t=
+ext-align:right"><span style=3D"font-size:13.3334px;color:#ffffff;display:i=
+nline-block">=E2=80=A2</span></td><td style=3D"font-size:13.3334px;color:#f=
+fffff;white-space:pre-wrap;vertical-align:top">Explore basics of C++, Java =
+and Python<br></td></tr></tbody></table></td></tr><tr><td dir=3D"ltr" style=
+=3D"text-align:left;font-size:0"><table width=3D"100%" cellpadding=3D"0" ce=
+llspacing=3D"0" style=3D"border-collapse:collapse;font-family:Arial,Helveti=
+ca,sans-serif"><tbody><tr><td style=3D"width:24px;vertical-align:top;paddin=
+g-right:8px;text-align:right"><span style=3D"font-size:13.3334px;color:#fff=
+fff;display:inline-block">=E2=80=A2</span></td><td style=3D"font-size:13.33=
+34px;color:#ffffff;white-space:pre-wrap;vertical-align:top">Make yourself f=
+amiliar with LeetCode and Discord<br></td></tr></tbody></table></td></tr><t=
+r><td dir=3D"ltr" style=3D"text-align:left;font-size:0"><table width=3D"100=
+%" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;fo=
+nt-family:Arial,Helvetica,sans-serif"><tbody><tr><td style=3D"width:24px;ve=
+rtical-align:top;padding-right:8px;text-align:right"><span style=3D"font-si=
+ze:13.3334px;color:#ffffff;display:inline-block">=E2=80=A2</span></td><td s=
+tyle=3D"font-size:13.3334px;color:#ffffff;white-space:pre-wrap;vertical-ali=
+gn:top">Stay curious =F0=9F=98=8E<br></td></tr></tbody></table></td></tr></=
+tbody></table></td></tr></tbody></table></td></tr></tbody></table></td></tr=
+></tbody></table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" al=
+ign=3D"center" style=3D"display:none;border-spacing:0px;border-collapse:sep=
+arate;width:100%;max-width:100%;table-layout:fixed;margin:0 auto;background=
+-color:#000000"><tbody><tr><td style=3D"text-align:center;padding:0px 20px"=
+><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-sp=
+acing:0px;border-collapse:separate;width:100%;max-width:450px;table-layout:=
+fixed;margin:0 auto"><tbody><tr><td width=3D"100.00%" style=3D"width:100.00=
+%;box-sizing:border-box;vertical-align:middle;background-color:#000000"><ta=
+ble border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-spacin=
+g:0px;border-collapse:separate;width:100%;table-layout:fixed"><tbody><tr><t=
+d><table align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" style=3D"color:#000;font-style:normal;=
+font-weight:normal;font-size:16px;line-height:1.4;letter-spacing:0;text-ali=
+gn:left;direction:ltr;border-collapse:collapse;font-family:Arial,Helvetica,=
+sans-serif;white-space:normal;word-wrap:break-word;word-break:break-word"><=
+tbody><tr><td><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=
+=3D"width:100%"><tbody><tr><td align=3D"center"><table cellpadding=3D"0" ce=
+llspacing=3D"0" border=3D"0" style=3D"width:100%;max-width:450px"><tbody><t=
+r><td style=3D"width:100%;padding:0"><img src=3D"https://fhf0aetl2edppzag3b=
+7p8isktdcpcajziufbnd5s6eq.canva-cdn.email/6ded03417d6fe5910603d14dd3596e4a.=
+png" width=3D"450" height=3D"426" style=3D"display:block;width:100%;height:=
+auto;max-width:100%"></td></tr></tbody></table></td></tr></tbody></table></=
+td></tr></tbody></table></td></tr></tbody></table></td></tr><tr><td style=
+=3D"font-size:0;height:16px" height=3D"16">=C2=A0</td></tr><tr><td width=3D=
+"100.00%" style=3D"width:100.00%;box-sizing:border-box;vertical-align:top;b=
+ackground-color:#000000"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"border-spacing:0px;border-collapse:separate;width:100%;tabl=
+e-layout:fixed"><tbody><tr><td style=3D"padding:12px"><table align=3D"cente=
+r" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"color:#000;font-style:normal;font-weight:normal;font=
+-size:16px;line-height:1.4;letter-spacing:0;text-align:left;direction:ltr;b=
+order-collapse:collapse;font-family:Arial,Helvetica,sans-serif;white-space:=
+normal;word-wrap:break-word;word-break:break-word"><tbody><tr><td dir=3D"lt=
+r" style=3D"font-size:16px;white-space:pre-wrap;text-align:left"><br></td><=
+/tr><tr><td style=3D"font-size:0;height:16px" height=3D"16">=C2=A0</td></tr=
+><tr><td dir=3D"ltr" style=3D"color:#ffffff;font-size:31.9999px;font-family=
+:Georgia,serif;white-space:pre-wrap;line-height:1.2;text-align:left">What t=
+o do while you wait?<br></td></tr><tr><td style=3D"font-size:0;height:16px"=
+ height=3D"16">=C2=A0</td></tr><tr><td dir=3D"ltr" style=3D"text-align:left=
+;font-size:0"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" sty=
+le=3D"border-collapse:collapse;font-family:Arial,Helvetica,sans-serif"><tbo=
+dy><tr><td style=3D"width:24px;vertical-align:top;padding-right:8px;text-al=
+ign:right"><span style=3D"font-size:13.3334px;color:#ffffff;display:inline-=
+block">=E2=80=A2</span></td><td style=3D"font-size:13.3334px;color:#ffffff;=
+white-space:pre-wrap;vertical-align:top">Join us on WhatsApp and discord<br=
+></td></tr></tbody></table></td></tr><tr><td dir=3D"ltr" style=3D"text-alig=
+n:left;font-size:0"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"=
+0" style=3D"border-collapse:collapse;font-family:Arial,Helvetica,sans-serif=
+"><tbody><tr><td style=3D"width:24px;vertical-align:top;padding-right:8px;t=
+ext-align:right"><span style=3D"font-size:13.3334px;color:#ffffff;display:i=
+nline-block">=E2=80=A2</span></td><td style=3D"font-size:13.3334px;color:#f=
+fffff;white-space:pre-wrap;vertical-align:top">Explore basics of C++, Java =
+and Python<br></td></tr></tbody></table></td></tr><tr><td dir=3D"ltr" style=
+=3D"text-align:left;font-size:0"><table width=3D"100%" cellpadding=3D"0" ce=
+llspacing=3D"0" style=3D"border-collapse:collapse;font-family:Arial,Helveti=
+ca,sans-serif"><tbody><tr><td style=3D"width:24px;vertical-align:top;paddin=
+g-right:8px;text-align:right"><span style=3D"font-size:13.3334px;color:#fff=
+fff;display:inline-block">=E2=80=A2</span></td><td style=3D"font-size:13.33=
+34px;color:#ffffff;white-space:pre-wrap;vertical-align:top">Make yourself f=
+amiliar with LeetCode and Discord<br></td></tr></tbody></table></td></tr><t=
+r><td dir=3D"ltr" style=3D"text-align:left;font-size:0"><table width=3D"100=
+%" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:collapse;fo=
+nt-family:Arial,Helvetica,sans-serif"><tbody><tr><td style=3D"width:24px;ve=
+rtical-align:top;padding-right:8px;text-align:right"><span style=3D"font-si=
+ze:13.3334px;color:#ffffff;display:inline-block">=E2=80=A2</span></td><td s=
+tyle=3D"font-size:13.3334px;color:#ffffff;white-space:pre-wrap;vertical-ali=
+gn:top">Stay curious =F0=9F=98=8E<br></td></tr></tbody></table></td></tr></=
+tbody></table></td></tr></tbody></table></td></tr></tbody></table></td></tr=
+></tbody></table></td></tr><tr><td style=3D"font-size:0;height:16px" height=
+=3D"16">=C2=A0</td></tr><tr><td style=3D"padding:0px 20px"><table border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" align=3D"center" style=3D"display:t=
+able;border-spacing:0px;border-collapse:separate;width:100%;max-width:100%;=
+table-layout:fixed;margin:0 auto;border-top-left-radius:0;border-top-right-=
+radius:0;border-bottom-left-radius:0;border-bottom-right-radius:0"><tbody><=
+tr><td style=3D"text-align:center"><table border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" style=3D"border-spacing:0px;border-collapse:separate;width:=
+100%;max-width:526px;table-layout:fixed;margin:0 auto"><tbody><tr><td width=
+=3D"100.00%" style=3D"width:100.00%;box-sizing:border-box;vertical-align:to=
+p;border-top-left-radius:0;border-top-right-radius:0;border-bottom-left-rad=
+ius:0;border-bottom-right-radius:0"><table border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" style=3D"border-spacing:0px;border-collapse:separate;width=
+:100%;table-layout:fixed"><tbody><tr><td><table align=3D"center" width=3D"1=
+00%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation"=
+ style=3D"color:#000;font-style:normal;font-weight:normal;font-size:16px;li=
+ne-height:1.4;letter-spacing:0;text-align:left;direction:ltr;border-collaps=
+e:collapse;font-family:Arial,Helvetica,sans-serif;white-space:normal;word-w=
+rap:break-word;word-break:break-word"><tbody><tr><td><table cellpadding=3D"=
+0" cellspacing=3D"0" border=3D"0" style=3D"width:100%"><tbody><tr><td align=
+=3D"center"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=
+=3D"width:100%;max-width:210px"><tbody><tr><td style=3D"width:100%;padding:=
+0 0"><a href=3D"https://chat.whatsapp.com/IaLbboMzBYjHe1wB7AthEu?mode=3Dwwt=
+" rel=3D"noopener" style=3D"display:table;width:100%;height:43.330479452054=
+8px;text-decoration:none;border-collapse:separate;box-sizing:border-box;bor=
+der-spacing:0;padding:8px;background-color:#0cc0df;background:linear-gradie=
+nt(90deg,#0cc0df,#ffde59);border-top:2.1305756760144834px solid #bfc3c8;bor=
+der-bottom:2.1305756760144834px solid #bfc3c8;border-left:2.130575676014483=
+4px solid #bfc3c8;border-right:2.1305756760144834px solid #bfc3c8;border-to=
+p-left-radius:106.52878380072417px;border-top-right-radius:106.528783800724=
+17px;border-bottom-left-radius:106.52878380072417px;border-bottom-right-rad=
+ius:106.52878380072417px" target=3D"_blank"><span style=3D"color:#000000;fo=
+nt-size:16.0001px;font-weight:normal;font-family:Arial,Helvetica,sans-serif=
+;font-style:normal;text-decoration:none;direction:ltr;text-align:center;lin=
+e-height:1.4em;letter-spacing:0em;display:table-cell;width:100%;height:100%=
+;vertical-align:middle;box-sizing:border-box">Join our WhatsApp Group
+</span></a></td></tr></tbody></table></td></tr></tbody></table></td></tr><t=
+r><td style=3D"font-size:0;height:16px" height=3D"16">=C2=A0</td></tr><tr><=
+td><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:1=
+00%"><tbody><tr><td align=3D"center"><table cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" style=3D"width:100%;max-width:210px"><tbody><tr><td sty=
+le=3D"width:100%;padding:0 0"><a href=3D"https://discord.gg/wa6K3JFT" rel=
+=3D"noopener" style=3D"display:table;width:100%;height:43.3304794520548px;t=
+ext-decoration:none;border-collapse:separate;box-sizing:border-box;border-s=
+pacing:0;padding:8px;background-color:#fff7ad;background:linear-gradient(90=
+deg,#fff7ad,#ffa9f9);border-top:2.1305756760144834px solid #bfc3c8;border-b=
+ottom:2.1305756760144834px solid #bfc3c8;border-left:2.1305756760144834px s=
+olid #bfc3c8;border-right:2.1305756760144834px solid #bfc3c8;border-top-lef=
+t-radius:106.52878380072417px;border-top-right-radius:106.52878380072417px;=
+border-bottom-left-radius:106.52878380072417px;border-bottom-right-radius:1=
+06.52878380072417px" target=3D"_blank"><span style=3D"color:#000000;font-si=
+ze:16.0001px;font-weight:normal;font-family:Arial,Helvetica,sans-serif;font=
+-style:normal;text-decoration:none;direction:ltr;text-align:center;line-hei=
+ght:1.4em;letter-spacing:0em;display:table-cell;width:100%;height:100%;vert=
+ical-align:middle;box-sizing:border-box">Join our Discord Channel
+</span></a></td></tr></tbody></table></td></tr></tbody></table></td></tr></=
+tbody></table></td></tr></tbody></table></td></tr></tbody></table></td></tr=
+></tbody></table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" al=
+ign=3D"center" style=3D"display:none;border-spacing:0px;border-collapse:sep=
+arate;width:100%;max-width:100%;table-layout:fixed;margin:0 auto;border-top=
+-left-radius:0;border-top-right-radius:0;border-bottom-left-radius:0;border=
+-bottom-right-radius:0"><tbody><tr><td style=3D"text-align:center"><table b=
+order=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px=
+;border-collapse:separate;width:100%;max-width:74px;table-layout:fixed;marg=
+in:0 auto"><tbody><tr><td width=3D"100.00%" style=3D"width:100.00%;box-sizi=
+ng:border-box;vertical-align:top;border-top-left-radius:0;border-top-right-=
+radius:0;border-bottom-left-radius:0;border-bottom-right-radius:0"><table b=
+order=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px=
+;border-collapse:separate;width:100%;table-layout:fixed"><tbody><tr><td><ta=
+ble align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" style=3D"color:#000;font-style:normal;font-=
+weight:normal;font-size:16px;line-height:1.4;letter-spacing:0;text-align:le=
+ft;direction:ltr;border-collapse:collapse;font-family:Arial,Helvetica,sans-=
+serif;white-space:normal;word-wrap:break-word;word-break:break-word"><tbody=
+><tr><td><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"w=
+idth:100%"><tbody><tr><td align=3D"center"><table cellpadding=3D"0" cellspa=
+cing=3D"0" border=3D"0" style=3D"width:100%;max-width:74px"><tbody><tr><td =
+style=3D"width:100%;padding:0"><a href=3D"https://chat.whatsapp.com/IaLbboM=
+zBYjHe1wB7AthEu?mode=3Dwwt" rel=3D"noopener" style=3D"display:table;width:1=
+00%;height:15.268835616438356px;text-decoration:none;border-collapse:separa=
+te;box-sizing:border-box;border-spacing:0;padding:8px;background-color:#0cc=
+0df;background:linear-gradient(90deg,#0cc0df,#ffde59);border-top:0.75077428=
+5833675px solid #bfc3c8;border-bottom:0.750774285833675px solid #bfc3c8;bor=
+der-left:0.750774285833675px solid #bfc3c8;border-right:0.750774285833675px=
+ solid #bfc3c8;border-top-left-radius:37.53871429168375px;border-top-right-=
+radius:37.53871429168375px;border-bottom-left-radius:37.53871429168375px;bo=
+rder-bottom-right-radius:37.53871429168375px" target=3D"_blank"><span style=
+=3D"color:#000000;font-size:16.0001px;font-weight:normal;font-family:Arial,=
+Helvetica,sans-serif;font-style:normal;text-decoration:none;direction:ltr;t=
+ext-align:center;line-height:1.4em;letter-spacing:0em;display:table-cell;wi=
+dth:100%;height:100%;vertical-align:middle;box-sizing:border-box">Join our =
+WhatsApp Group
+</span></a></td></tr></tbody></table></td></tr></tbody></table></td></tr><t=
+r><td style=3D"font-size:0;height:16px" height=3D"16">=C2=A0</td></tr><tr><=
+td><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:1=
+00%"><tbody><tr><td align=3D"center"><table cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" style=3D"width:100%;max-width:74px"><tbody><tr><td styl=
+e=3D"width:100%;padding:0"><a href=3D"https://discord.gg/wa6K3JFT" rel=3D"n=
+oopener" style=3D"display:table;width:100%;height:15.268835616438356px;text=
+-decoration:none;border-collapse:separate;box-sizing:border-box;border-spac=
+ing:0;padding:8px;background-color:#fff7ad;background:linear-gradient(90deg=
+,#fff7ad,#ffa9f9);border-top:0.750774285833675px solid #bfc3c8;border-botto=
+m:0.750774285833675px solid #bfc3c8;border-left:0.750774285833675px solid #=
+bfc3c8;border-right:0.750774285833675px solid #bfc3c8;border-top-left-radiu=
+s:37.53871429168375px;border-top-right-radius:37.53871429168375px;border-bo=
+ttom-left-radius:37.53871429168375px;border-bottom-right-radius:37.53871429=
+168375px" target=3D"_blank"><span style=3D"color:#000000;font-size:16.0001p=
+x;font-weight:normal;font-family:Arial,Helvetica,sans-serif;font-style:norm=
+al;text-decoration:none;direction:ltr;text-align:center;line-height:1.4em;l=
+etter-spacing:0em;display:table-cell;width:100%;height:100%;vertical-align:=
+middle;box-sizing:border-box">Join our Discord Channel
+</span></a></td></tr></tbody></table></td></tr></tbody></table></td></tr></=
+tbody></table></td></tr></tbody></table></td></tr></tbody></table></td></tr=
+></tbody></table></td></tr><tr><td style=3D"font-size:0;height:16px" height=
+=3D"16">=C2=A0</td></tr><tr><td><table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" align=3D"center" style=3D"display:table;border-spacing:0px;bor=
+der-collapse:separate;width:100%;max-width:100%;table-layout:fixed;margin:0=
+ auto;background-color:#222222;border-top-left-radius:0;border-top-right-ra=
+dius:0;border-bottom-left-radius:0;border-bottom-right-radius:0"><tbody><tr=
+><td style=3D"text-align:center;padding:52px 0px"><table border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px;border-collapse:=
+separate;width:100%;max-width:600px;table-layout:fixed;margin:0 auto"><tbod=
+y><tr><td width=3D"10.53%" style=3D"width:10.53%;box-sizing:border-box;vert=
+ical-align:middle;border-top-left-radius:0;border-top-right-radius:0;border=
+-bottom-left-radius:0;border-bottom-right-radius:0"><table border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px;border-collaps=
+e:separate;width:100%;table-layout:fixed"><tbody><tr><td><table align=3D"ce=
+nter" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" style=3D"color:#000;font-style:normal;font-weight:normal;=
+font-size:16px;line-height:1.4;letter-spacing:0;text-align:left;direction:l=
+tr;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;white-sp=
+ace:normal;word-wrap:break-word;word-break:break-word"><tbody><tr><td dir=
+=3D"ltr" style=3D"font-size:16px;white-space:pre-wrap;text-align:left"><br>=
+</td></tr><tr><td style=3D"font-size:0;height:16px" height=3D"16">=C2=A0</t=
+d></tr><tr><td dir=3D"ltr" style=3D"font-size:16px;white-space:pre-wrap;tex=
+t-align:left"><br></td></tr></tbody></table></td></tr></tbody></table></td>=
+<td width=3D"0" style=3D"width:0;box-sizing:border-box;font-size:0">=C2=A0<=
+/td><td width=3D"16.84%" style=3D"width:16.84%;box-sizing:border-box;vertic=
+al-align:middle;border-top-left-radius:0;border-top-right-radius:0;border-b=
+ottom-left-radius:0;border-bottom-right-radius:0"><table border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px;border-collapse:=
+separate;width:100%;table-layout:fixed"><tbody><tr><td style=3D"padding:5px=
+"><table align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" style=3D"color:#000;font-style:normal;=
+font-weight:normal;font-size:16px;line-height:1.4;letter-spacing:0;text-ali=
+gn:left;direction:ltr;border-collapse:collapse;font-family:Arial,Helvetica,=
+sans-serif;white-space:normal;word-wrap:break-word;word-break:break-word"><=
+tbody><tr><td><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=
+=3D"width:100%"><tbody><tr><td align=3D"left"><table cellpadding=3D"0" cell=
+spacing=3D"0" border=3D"0" style=3D"width:100%;max-width:49px"><tbody><tr><=
+td style=3D"width:100%;padding:0 0"><img src=3D"https://fhf0aetl2edppzag3b7=
+p8isktdcpcajziufbnd5s6eq.canva-cdn.email/387193b1892eb73b3d605288c4a4f02f.p=
+ng" width=3D"49" height=3D"49" style=3D"display:block;width:100%;height:aut=
+o;max-width:100%"></td></tr></tbody></table></td></tr></tbody></table></td>=
+</tr></tbody></table></td></tr></tbody></table></td><td width=3D"0" style=
+=3D"width:0;box-sizing:border-box;font-size:0">=C2=A0</td><td width=3D"10.5=
+3%" style=3D"width:10.53%;box-sizing:border-box;vertical-align:middle;borde=
+r-top-left-radius:0;border-top-right-radius:0;border-bottom-left-radius:0;b=
+order-bottom-right-radius:0"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"border-spacing:0px;border-collapse:separate;width:100%;t=
+able-layout:fixed"><tbody><tr><td style=3D"padding:5px"><table align=3D"cen=
+ter" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" style=3D"color:#000;font-style:normal;font-weight:normal;=
+font-size:16px;line-height:1.4;letter-spacing:0;text-align:left;direction:l=
+tr;border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;white-sp=
+ace:normal;word-wrap:break-word;word-break:break-word"><tbody><tr><td dir=
+=3D"ltr" style=3D"font-size:16px;white-space:pre-wrap;text-align:left"><br>=
+</td></tr><tr><td style=3D"font-size:0;height:16px" height=3D"16">=C2=A0</t=
+d></tr><tr><td dir=3D"ltr" style=3D"font-size:16px;white-space:pre-wrap;tex=
+t-align:left"><br></td></tr></tbody></table></td></tr></tbody></table></td>=
+<td width=3D"0" style=3D"width:0;box-sizing:border-box;font-size:0">=C2=A0<=
+/td><td width=3D"62.11%" style=3D"width:62.11%;box-sizing:border-box;vertic=
+al-align:middle;border-top-left-radius:0;border-top-right-radius:0;border-b=
+ottom-left-radius:0;border-bottom-right-radius:0"><table border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px;border-collapse:=
+separate;width:100%;table-layout:fixed"><tbody><tr><td><table align=3D"cent=
+er" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D=
+"presentation" style=3D"color:#000;font-style:normal;font-weight:normal;fon=
+t-size:16px;line-height:1.4;letter-spacing:0;text-align:left;direction:ltr;=
+border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;white-space=
+:normal;word-wrap:break-word;word-break:break-word"><tbody><tr><td dir=3D"l=
+tr" style=3D"color:#f5f5f5;font-size:16px;text-decoration:underline;letter-=
+spacing:-0.0025em;white-space:pre-wrap;line-height:0.85;text-align:left">To=
+ contact us reply to this email or<br></td></tr><tr><td style=3D"font-size:=
+0;height:16px" height=3D"16">=C2=A0</td></tr><tr><td dir=3D"ltr" style=3D"c=
+olor:#f5f5f5;font-size:16px;letter-spacing:-0.0025em;white-space:pre-wrap;l=
+ine-height:0.85;text-align:left"><br>Contact: <a href=3D"tel:6305112165" re=
+l=3D"noopener noreferrer" style=3D"color:#f5f5f5;text-decoration:none" targ=
+et=3D"_blank">6305112165</a> Kaushik<br></td></tr><tr><td style=3D"font-siz=
+e:0;height:16px" height=3D"16">=C2=A0</td></tr><tr><td dir=3D"ltr" style=3D=
+"color:#f5f5f5;font-size:16px;letter-spacing:-0.0025em;white-space:pre-wrap=
+;line-height:0.85;text-align:left;padding:0px 0px 0px 56px"> <a href=3D"tel=
+:9949062643" rel=3D"noopener noreferrer" style=3D"color:#f5f5f5;text-decora=
+tion:none" target=3D"_blank">9949062643</a> Varsha<br></td></tr></tbody></t=
+able></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody>=
+</table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" align=3D"ce=
+nter" style=3D"display:none;border-spacing:0px;border-collapse:separate;wid=
+th:100%;max-width:100%;table-layout:fixed;margin:0 auto;background-color:#2=
+22222;border-top-left-radius:0;border-top-right-radius:0;border-bottom-left=
+-radius:0;border-bottom-right-radius:0"><tbody><tr><td style=3D"text-align:=
+center;padding:52px 0px"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"border-spacing:0px;border-collapse:separate;width:100%;max-=
+width:41px;table-layout:fixed;margin:0 auto"><tbody><tr><td width=3D"10.53%=
+" style=3D"width:10.53%;box-sizing:border-box;vertical-align:middle;border-=
+top-left-radius:0;border-top-right-radius:0;border-bottom-left-radius:0;bor=
+der-bottom-right-radius:0"><table border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" style=3D"border-spacing:0px;border-collapse:separate;width:100%;tab=
+le-layout:fixed"><tbody><tr><td><table align=3D"center" width=3D"100%" bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D=
+"color:#000;font-style:normal;font-weight:normal;font-size:16px;line-height=
+:1.4;letter-spacing:0;text-align:left;direction:ltr;border-collapse:collaps=
+e;font-family:Arial,Helvetica,sans-serif;white-space:normal;word-wrap:break=
+-word;word-break:break-word"><tbody><tr><td dir=3D"ltr" style=3D"font-size:=
+16px;white-space:pre-wrap;text-align:left"><br></td></tr><tr><td style=3D"f=
+ont-size:0;height:16px" height=3D"16">=C2=A0</td></tr><tr><td dir=3D"ltr" s=
+tyle=3D"font-size:16px;white-space:pre-wrap;text-align:left"><br></td></tr>=
+</tbody></table></td></tr></tbody></table></td></tr><tr><td style=3D"font-s=
+ize:0;height:0" height=3D"0">=C2=A0</td></tr><tr><td width=3D"16.84%" style=
+=3D"width:16.84%;box-sizing:border-box;vertical-align:middle;border-top:-1.=
+5473684210526315px solid #000000;border-bottom:-1.5473684210526315px solid =
+#000000;border-left:-1.5473684210526315px solid #000000;border-right:-1.547=
+3684210526315px solid #000000;border-top-left-radius:0;border-top-right-rad=
+ius:0;border-bottom-left-radius:0;border-bottom-right-radius:0"><table bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px;bo=
+rder-collapse:separate;width:100%;table-layout:fixed"><tbody><tr><td style=
+=3D"padding:5px"><table align=3D"center" width=3D"100%" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"color:#000;fon=
+t-style:normal;font-weight:normal;font-size:16px;line-height:1.4;letter-spa=
+cing:0;text-align:left;direction:ltr;border-collapse:collapse;font-family:A=
+rial,Helvetica,sans-serif;white-space:normal;word-wrap:break-word;word-brea=
+k:break-word"><tbody><tr><td><table cellpadding=3D"0" cellspacing=3D"0" bor=
+der=3D"0" style=3D"width:100%"><tbody><tr><td align=3D"left"><table cellpad=
+ding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%;max-width:0px=
+"><tbody><tr><td style=3D"width:100%;padding:0"><img src=3D"https://fhf0aet=
+l2edppzag3b7p8isktdcpcajziufbnd5s6eq.canva-cdn.email/387193b1892eb73b3d6052=
+88c4a4f02f.png" width=3D"0" height=3D"0" style=3D"display:block;width:100%;=
+height:auto;max-width:100%"></td></tr></tbody></table></td></tr></tbody></t=
+able></td></tr></tbody></table></td></tr></tbody></table></td></tr><tr><td =
+style=3D"font-size:0;height:0" height=3D"0">=C2=A0</td></tr><tr><td width=
+=3D"10.53%" style=3D"width:10.53%;box-sizing:border-box;vertical-align:midd=
+le;border-top:-2.8421052631578947px solid #000000;border-bottom:-2.84210526=
+31578947px solid #000000;border-left:-2.8421052631578947px solid #000000;bo=
+rder-right:-2.8421052631578947px solid #000000;border-top-left-radius:0;bor=
+der-top-right-radius:0;border-bottom-left-radius:0;border-bottom-right-radi=
+us:0"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"bord=
+er-spacing:0px;border-collapse:separate;width:100%;table-layout:fixed"><tbo=
+dy><tr><td style=3D"padding:5px"><table align=3D"center" width=3D"100%" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"color:#000;font-style:normal;font-weight:normal;font-size:16px;line-hei=
+ght:1.4;letter-spacing:0;text-align:left;direction:ltr;border-collapse:coll=
+apse;font-family:Arial,Helvetica,sans-serif;white-space:normal;word-wrap:br=
+eak-word;word-break:break-word"><tbody><tr><td dir=3D"ltr" style=3D"font-si=
+ze:16px;white-space:pre-wrap;text-align:left"><br></td></tr><tr><td style=
+=3D"font-size:0;height:16px" height=3D"16">=C2=A0</td></tr><tr><td dir=3D"l=
+tr" style=3D"font-size:16px;white-space:pre-wrap;text-align:left"><br></td>=
+</tr></tbody></table></td></tr></tbody></table></td></tr><tr><td style=3D"f=
+ont-size:0;height:0" height=3D"0">=C2=A0</td></tr><tr><td width=3D"62.11%" =
+style=3D"width:62.11%;box-sizing:border-box;vertical-align:middle;border-to=
+p-left-radius:0;border-top-right-radius:0;border-bottom-left-radius:0;borde=
+r-bottom-right-radius:0"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"border-spacing:0px;border-collapse:separate;width:100%;tabl=
+e-layout:fixed"><tbody><tr><td><table align=3D"center" width=3D"100%" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"=
+color:#000;font-style:normal;font-weight:normal;font-size:16px;line-height:=
+1.4;letter-spacing:0;text-align:left;direction:ltr;border-collapse:collapse=
+;font-family:Arial,Helvetica,sans-serif;white-space:normal;word-wrap:break-=
+word;word-break:break-word"><tbody><tr><td dir=3D"ltr" style=3D"color:#f5f5=
+f5;font-size:16px;text-decoration:underline;letter-spacing:-0.0025em;white-=
+space:pre-wrap;line-height:0.85;text-align:left">To contact us reply to thi=
+s email or<br></td></tr><tr><td style=3D"font-size:0;height:16px" height=3D=
+"16">=C2=A0</td></tr><tr><td dir=3D"ltr" style=3D"color:#f5f5f5;font-size:1=
+6px;letter-spacing:-0.0025em;white-space:pre-wrap;line-height:0.85;text-ali=
+gn:left"><br>Contact: <a href=3D"tel:6305112165" rel=3D"noopener noreferrer=
+" style=3D"color:#f5f5f5;text-decoration:none" target=3D"_blank">6305112165=
+</a> Kaushik<br></td></tr><tr><td style=3D"font-size:0;height:16px" height=
+=3D"16">=C2=A0</td></tr><tr><td dir=3D"ltr" style=3D"color:#f5f5f5;font-siz=
+e:16px;letter-spacing:-0.0025em;white-space:pre-wrap;line-height:0.85;text-=
+align:left;padding:0px 0px 0px 56px"> <a href=3D"tel:9949062643" rel=3D"noo=
+pener noreferrer" style=3D"color:#f5f5f5;text-decoration:none" target=3D"_b=
+lank">9949062643</a> Varsha<br></td></tr></tbody></table></td></tr></tbody>=
+</table></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbo=
+dy></table></td></tr></tbody></table><table border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" align=3D"center" style=3D"display:table;border-spacing:0p=
+x;border-collapse:separate;width:100%;max-width:100%;table-layout:fixed;mar=
+gin:0 auto;background-color:#efefef"><tbody><tr><td style=3D"text-align:cen=
+ter;padding:17.002360758047544px 0px"><table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" style=3D"border-spacing:0px;border-collapse:separate;wid=
+th:100%;max-width:600px;table-layout:fixed;margin:0 auto"><tbody><tr><td wi=
+dth=3D"100.00%" style=3D"width:100.00%;box-sizing:border-box;vertical-align=
+:middle"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"b=
+order-spacing:0px;border-collapse:separate;width:100%;table-layout:fixed"><=
+tbody><tr><td><table align=3D"center" width=3D"100%" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"color:#000;font-s=
+tyle:normal;font-weight:normal;font-size:16px;line-height:1.4;letter-spacin=
+g:0;text-align:left;direction:ltr;border-collapse:collapse;font-family:Aria=
+l,Helvetica,sans-serif;white-space:normal;word-wrap:break-word;word-break:b=
+reak-word"><tbody><tr><td dir=3D"ltr" style=3D"font-size:13.3334px;text-dec=
+oration:underline;letter-spacing:-0.02em;white-space:pre-wrap;line-height:1=
+.1;text-align:center">View email in browser<br></td></tr><tr><td style=3D"f=
+ont-size:0;height:16px" height=3D"16">=C2=A0</td></tr><tr><td><table cellpa=
+dding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%"><tbody><tr>=
+<td align=3D"center"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0=
+" style=3D"width:100%;max-width:600px"><tbody><tr><td style=3D"width:100%;p=
+adding:0"><img src=3D"https://fhf0aetl2edppzag3b7p8isktdcpcajziufbnd5s6eq.c=
+anva-cdn.email/61e7052d39ac5257d145904790fa03d8.png" width=3D"600" height=
+=3D"225" style=3D"display:block;width:100%;height:auto;max-width:100%"></td=
+></tr></tbody></table></td></tr></tbody></table></td></tr><tr><td style=3D"=
+font-size:0;height:16px" height=3D"16">=C2=A0</td></tr><tr><td><table cellp=
+adding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%"><tbody><tr=
+><td align=3D"center"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"=
+0" style=3D"width:100%;max-width:600px"><tbody><tr><td style=3D"width:100%;=
+padding:0"><img src=3D"https://fhf0aetl2edppzag3b7p8isktdcpcajziufbnd5s6eq.=
+canva-cdn.email/2598d37ed60e50aea0a041f079ea77fc.png" width=3D"600" height=
+=3D"261" style=3D"display:block;width:100%;height:auto;max-width:100%"></td=
+></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table><=
+/td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></tabl=
+e><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" align=3D"center" =
+style=3D"display:none;border-spacing:0px;border-collapse:separate;width:100=
+%;max-width:100%;table-layout:fixed;margin:0 auto;background-color:#efefef"=
+><tbody><tr><td style=3D"text-align:center;padding:17.002360758047544px 0px=
+"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-s=
+pacing:0px;border-collapse:separate;width:100%;max-width:41px;table-layout:=
+fixed;margin:0 auto"><tbody><tr><td width=3D"100.00%" style=3D"width:100.00=
+%;box-sizing:border-box;vertical-align:middle"><table border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" style=3D"border-spacing:0px;border-collapse:sep=
+arate;width:100%;table-layout:fixed"><tbody><tr><td><table align=3D"center"=
+ width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pr=
+esentation" style=3D"color:#000;font-style:normal;font-weight:normal;font-s=
+ize:16px;line-height:1.4;letter-spacing:0;text-align:left;direction:ltr;bor=
+der-collapse:collapse;font-family:Arial,Helvetica,sans-serif;white-space:no=
+rmal;word-wrap:break-word;word-break:break-word"><tbody><tr><td dir=3D"ltr"=
+ style=3D"font-size:13.3334px;text-decoration:underline;letter-spacing:-0.0=
+2em;white-space:pre-wrap;line-height:1.1;text-align:center">View email in b=
+rowser<br></td></tr><tr><td style=3D"font-size:0;height:16px" height=3D"16"=
+>=C2=A0</td></tr><tr><td><table cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" style=3D"width:100%"><tbody><tr><td align=3D"center"><table cellpadd=
+ing=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%;max-width:41px=
+"><tbody><tr><td style=3D"width:100%;padding:0"><img src=3D"https://fhf0aet=
+l2edppzag3b7p8isktdcpcajziufbnd5s6eq.canva-cdn.email/61e7052d39ac5257d14590=
+4790fa03d8.png" width=3D"41" height=3D"15" style=3D"display:block;width:100=
+%;height:auto;max-width:100%"></td></tr></tbody></table></td></tr></tbody><=
+/table></td></tr><tr><td style=3D"font-size:0;height:16px" height=3D"16">=
+=C2=A0</td></tr><tr><td><table cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" style=3D"width:100%"><tbody><tr><td align=3D"center"><table cellpadd=
+ing=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:100%;max-width:41px=
+"><tbody><tr><td style=3D"width:100%;padding:0"><img src=3D"https://fhf0aet=
+l2edppzag3b7p8isktdcpcajziufbnd5s6eq.canva-cdn.email/2598d37ed60e50aea0a041=
+f079ea77fc.png" width=3D"41" height=3D"18" style=3D"display:block;width:100=
+%;height:auto;max-width:100%"></td></tr></tbody></table></td></tr></tbody><=
+/table></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbod=
+y></table></td></tr></tbody></table></td></tr></tbody></table></td></tr></t=
+body></table></div></div>
+</div></div>
+</div></div>
+
+--000000000000ede58d0643b06b85--
