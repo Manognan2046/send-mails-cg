@@ -79,12 +79,14 @@ app.get("/api/getmails", async (req, res) => {
     await doc.loadInfo();
 
     const sheet = doc.sheetsByIndex[0];
+    await sheet.loadHeaderRow(); // Load headers to access them
     const rows = await sheet.getRows();
 
     const unsent = [];
     const sent = [];
 
     rows.forEach((row, index) => {
+      // Use _rawData to access columns by index to avoid header name issues
       const email = row.get("Email")?.trim();
       if (!email) return;
 
