@@ -128,10 +128,13 @@ const Index = () => {
                 <Mail className="h-6 w-6 text-primary-foreground" />
               </div>
               <div>
-                <h1 className="text-2xl font-bold text-foreground">
-                  Email Campaign Dashboard
+                <h1 className="text-xl sm:text-2xl font-bold text-foreground">
+                  <span className="hidden sm:inline">
+                    Email Campaign Dashboard
+                  </span>
+                  <span className="sm:hidden">Email Campaign</span>
                 </h1>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-xs sm:text-sm text-muted-foreground hidden sm:block">
                   Manage and send verification emails
                 </p>
               </div>
@@ -145,12 +148,12 @@ const Index = () => {
               {isLoading ? (
                 <>
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                  Loading...
+                  <span className="hidden sm:inline">Loading...</span>
                 </>
               ) : (
                 <>
                   <RefreshCw className="mr-2 h-4 w-4" />
-                  Refresh
+                  <span className="hidden sm:inline">Refresh</span>
                 </>
               )}
             </Button>
@@ -160,7 +163,7 @@ const Index = () => {
 
       {/* Main Content */}
       <main className="container mx-auto px-4 py-8">
-        <div className="grid gap-6">
+        <div className="grid gap-3">
           {/* Verified Emails Section */}
           <EmailSection
             title="Ready to Send"
@@ -196,6 +199,7 @@ const Index = () => {
                   key={email.row}
                   email={email.email}
                   row={email.row}
+                  phone={email.phone}
                   status="verified"
                 />
               ))
@@ -204,7 +208,7 @@ const Index = () => {
 
           {/* Pending Payment Section */}
           <EmailSection
-            title="Pending Payment"
+            title="Pending Payment Check"
             count={pendingEmails.length}
             icon={<Clock className="h-5 w-5 text-warning" />}
           >
@@ -218,6 +222,7 @@ const Index = () => {
                   key={email.row}
                   email={email.email}
                   row={email.row}
+                  phone={email.phone}
                   status="pending"
                   onVerify={() => handleVerifyPayment(email.row)}
                 />
@@ -241,6 +246,7 @@ const Index = () => {
                   key={email.row}
                   email={email.email}
                   row={email.row}
+                  phone={email.phone}
                   status="invalid"
                 />
               ))
@@ -263,6 +269,7 @@ const Index = () => {
                   key={email.row}
                   email={email.email}
                   row={email.row}
+                  phone={email.phone}
                   status="sent"
                 />
               ))

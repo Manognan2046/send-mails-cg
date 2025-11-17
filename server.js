@@ -44,7 +44,7 @@ const missingEnvVars = requiredEnvVars.filter(
 );
 
 if (missingEnvVars.length > 0) {
-  console.error("❌ Missing required environment variables:");
+  console.error("Missing required environment variables:");
   missingEnvVars.forEach((varName) => console.error(`   - ${varName}`));
   console.error(
     "\nPlease set these environment variables in Railway dashboard."
@@ -57,7 +57,7 @@ let creds;
 try {
   creds = JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON);
 } catch (error) {
-  console.error("❌ Failed to parse GOOGLE_SERVICE_ACCOUNT_JSON");
+  console.error("Failed to parse GOOGLE_SERVICE_ACCOUNT_JSON");
   console.error("Make sure it is valid JSON without line breaks");
   process.exit(1);
 }
@@ -90,11 +90,13 @@ app.get("/api/getmails", async (req, res) => {
 
       const mailSent = row.get("Mail sent");
       const payment = row.get("Payment Status");
+      const phone = row.get("Phone")?.trim();
 
       if (mailSent === "yes") {
         sent.push({
           row: index + 2,
           email,
+          phone,
         });
         return;
       }
@@ -104,6 +106,7 @@ app.get("/api/getmails", async (req, res) => {
         row: index + 2,
         email,
         payment, // needed for frontend split
+        phone,
       });
     });
 

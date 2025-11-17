@@ -4,6 +4,7 @@ export interface EmailData {
   email: string;
   row: number;
   payment?: string;
+  phone?: string;
 }
 
 export interface GetMailsResponse {
