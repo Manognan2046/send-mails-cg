@@ -164,8 +164,8 @@ app.post("/api/sendmails", async (req, res) => {
         `Row ${index + 2}: email=${email}, payment=${payment}, sent=${sent}`
       );
 
-      // Only send to VERIFIED + NOT SENT
-      if (payment === "verified" && sent !== "yes") {
+      // Send to VERIFIED emails that are either not sent yet or failed previously
+      if (payment === "verified" && sent !== "yes" && sent !== "yes ") {
         results.push({
           email,
           rowIndex: index, // index in rows[]
