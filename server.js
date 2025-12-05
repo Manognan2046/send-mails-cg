@@ -148,6 +148,8 @@ app.post("/api/sendmails", async (req, res) => {
     const sheet = doc.sheetsByIndex[0];
     const rows = await sheet.getRows();
 
+    console.log("Total rows in sheet:", rows.length);
+
     // Prepare lists
     const results = [];
 
@@ -158,6 +160,10 @@ app.post("/api/sendmails", async (req, res) => {
       const payment = row.get("Payment Status");
       const sent = row.get("Mail sent");
 
+      console.log(
+        `Row ${index + 2}: email=${email}, payment=${payment}, sent=${sent}`
+      );
+
       // Only send to VERIFIED + NOT SENT
       if (payment === "verified" && sent !== "yes") {
         results.push({
@@ -166,6 +172,8 @@ app.post("/api/sendmails", async (req, res) => {
         });
       }
     });
+
+    console.log("Emails to send:", results.length);
 
     if (results.length === 0) {
       return res.json({ message: "No pending mails to send." });
@@ -179,8 +187,14 @@ app.post("/api/sendmails", async (req, res) => {
       },
     });
 
+    // Verify transporter configuration
+    await transporter.verify();
+    console.log("SMTP connection verified");
+
     const eml = fs.readFileSync("mail.eml");
     const parsed = await new EmlParser(eml).parseEml();
+
+    console.log("Email subject:", parsed.subject);
 
     const sentMails = [];
     const failedMails = [];
@@ -217,8 +231,10 @@ app.post("/api/sendmails", async (req, res) => {
       failed: failedMails,
     });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: "Error sending mails" });
+    console.error("Error in /api/sendmails:", err);
+    res
+      .status(500)
+      .json({ message: "Error sending mails", error: err.message });
   }
 });
 
